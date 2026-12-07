@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id" className={`${manrope.variable} ${cormorant.variable}`}><body><a className="skip-link" href="#main">Lewati ke konten</a><SmoothScroll />{children}</body></html>;
+  return <html lang="id" className={`${manrope.variable} ${cormorant.variable}`}><body><a className="skip-link" href="#main">Lewati ke konten</a><SmoothScroll />{children}<Analytics /></body></html>;
 }
